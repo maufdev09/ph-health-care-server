@@ -1,8 +1,8 @@
 -- CreateEnum
-CREATE TYPE "UserRole" AS ENUM ('PATIENT', 'DOCTOR', 'ADMIN');
+CREATE TYPE "UserStatus" AS ENUM ('ACTIVE', 'DELETED', 'INACTIVE');
 
 -- CreateEnum
-CREATE TYPE "UserStatus" AS ENUM ('ACTIVE', 'INACTIVE', 'DELETED');
+CREATE TYPE "UserRole" AS ENUM ('ADMIN', 'DOCTOR', 'PATIENT');
 
 -- CreateEnum
 CREATE TYPE "Gender" AS ENUM ('MALE', 'FEMALE');
@@ -13,7 +13,7 @@ CREATE TABLE "users" (
     "email" TEXT NOT NULL,
     "password" TEXT NOT NULL,
     "role" "UserRole" NOT NULL DEFAULT 'PATIENT',
-    "needPasswordChange" BOOLEAN NOT NULL DEFAULT true,
+    "needsPasswordChange" BOOLEAN NOT NULL DEFAULT true,
     "status" "UserStatus" NOT NULL DEFAULT 'ACTIVE',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -41,14 +41,14 @@ CREATE TABLE "doctors" (
     "name" TEXT NOT NULL,
     "email" TEXT NOT NULL,
     "profilePhoto" TEXT,
-    "contactNumber" TEXT NOT NULL,
+    "contactNumber" TEXT,
     "address" TEXT NOT NULL,
     "registrationNumber" TEXT NOT NULL,
     "experience" INTEGER NOT NULL DEFAULT 0,
     "gender" "Gender" NOT NULL,
     "appointmentFee" INTEGER NOT NULL,
     "qualification" TEXT NOT NULL,
-    "currentWorkingPlace" TEXT NOT NULL,
+    "currentlyWorkingPlace" TEXT NOT NULL,
     "designation" TEXT NOT NULL,
     "isDeleted" BOOLEAN NOT NULL DEFAULT false,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -60,9 +60,10 @@ CREATE TABLE "doctors" (
 -- CreateTable
 CREATE TABLE "patients" (
     "id" TEXT NOT NULL,
-    "email" TEXT NOT NULL,
     "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
     "profilePhoto" TEXT,
+    "contactNumber" TEXT NOT NULL,
     "address" TEXT NOT NULL,
     "isDeleted" BOOLEAN NOT NULL DEFAULT false,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
